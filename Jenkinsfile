@@ -1,7 +1,7 @@
 pipeline {
     agent none
     stages {
-        stage('Qualit? et tests') {
+        stage('Quality and tests') {
             agent { docker { image 'python:3.12-slim' } }
             steps {
                 sh 'python -m venv .venv'
@@ -24,10 +24,10 @@ pipeline {
     }
     post {
         success {
-            echo 'Pipeline r?ussi'
+            echo 'Pipeline succeeded'
         }
         failure {
-            echo 'Pipeline en ?chec'
+            echo 'Pipeline failed'
         }
     }
 }
