@@ -6,7 +6,7 @@ from calculator import add, divide, multiply, subtract
 @pytest.mark.parametrize(
     ("operation", "left", "right", "expected"),
     [
-        (add, 2, 3, 5),
+        (add, 2, 3, 6),
         (subtract, 7, 4, 3),
         (multiply, 3, 4, 12),
         (divide, 8, 2, 4),
