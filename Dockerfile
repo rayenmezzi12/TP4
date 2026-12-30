@@ -1,4 +1,9 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY calculator.py .
-CMD ["python", "-c", "import calculator; print('Calculator ready')"]
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py api.py ./
+RUN useradd --create-home appuser
+USER appuser
+EXPOSE 8000
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "api:api"]
