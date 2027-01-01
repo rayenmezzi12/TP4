@@ -15,10 +15,25 @@ pipeline {
                 }
             }
         }
-        stage('Image Docker') {
+               stage('Préproduction') {
             agent any
             steps {
-                sh 'docker build -t calc-api:${BUILD_NUMBER} .'
+                sh 'TAG=$BUILD_NUMBER PORT=8001 docker compose -p preprod up -d --no-build --wait'
+                sh """docker compose -p preprod exec -T web python -c "import urllib.request as u; u.urlopen('http://localhost:8000/add/2/3')" """
+            }
+        }
+        stage('Validation') {
+            steps {
+                timeout(time: 1, unit: 'HOURS') {
+                    input message: 'Déployer en production ?'
+                }
+            }
+        }
+        stage('Production') {
+            agent any
+            steps {
+                sh 'TAG=$BUILD_NUMBER docker compose -p calc up -d --no-build --wait'
+                sh 'docker compose -p calc ps'
             }
         }
     }
