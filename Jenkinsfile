@@ -15,7 +15,13 @@ pipeline {
                 }
             }
         }
-               stage('Préproduction') {
+        stage('Image Docker') {
+            agent any
+            steps {
+                sh 'docker build -t calc-api:${BUILD_NUMBER} .'
+            }
+        }
+        stage('Préproduction') {
             agent any
             steps {
                 sh 'TAG=$BUILD_NUMBER PORT=8001 docker compose -p preprod up -d --no-build --wait'
